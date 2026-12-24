@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Stochastically larger households do not always make an epidemic larger"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Ball, Britton and Neal conjectured in 2025 that in their households model an epidemic gets larger if the
+  household size distribution increases stochastically. This repository has a paper which shows that the conjecture
+  is false if household sizes are counted by households and true if they are counted by persons, and two programs
+  that check the examples and the lemmas. Not peer reviewed. The programs and the data are under the MIT License.
+  The paper and the text are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - household epidemic model
+  - major outbreak
+  - final size
+  - stochastic order
+  - size-biased distribution

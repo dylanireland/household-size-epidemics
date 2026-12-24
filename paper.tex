@@ -1,0 +1,473 @@
+% Stochastically larger households do not always make an epidemic larger. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Stochastically larger households do not always make an epidemic larger}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\numberwithin{equation}{section}
+
+\newcommand{\PP}{\mathrm P}
+\newcommand{\EE}{\mathrm E}
+\newcommand{\HH}{\hat H}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Larger households and epidemics]{Stochastically larger households do not always make an epidemic larger}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{92D30, 60E15, 60J85}
+\keywords{household epidemic model, major outbreak, final size, stochastic order, size-biased distribution}
+
+\begin{document}
+
+\begin{abstract}
+In the households model of Ball, Britton and Neal (2025) an infected person makes $X_G$ contacts with random persons of
+the whole population and $X_L$ contacts with random other members of the own household. For households of equal size they
+proved that the probability of a major outbreak increases with the household size, and that the fraction of the population
+infected in a major outbreak does so too if the generating function of $X_L$ is log-convex. They conjectured the same for
+unequal households if the household size distribution increases stochastically. We show that the answer depends on how
+household sizes are counted. If the distribution gives the fractions of all households that have each size, which is the
+usual meaning, the conjecture is false, for example for sizes $1$ and $4$ against sizes $2$ and $4$, in equal numbers, with
+Poisson numbers of contacts. The failure can be as strong as possible: almost everybody is infected in one population, while no
+major outbreak is possible in the other one, although its households are stochastically larger. If the distribution gives the fractions of
+all persons who live in households of each size, the conjecture is true, and this follows from lemmas of the three authors.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The model}
+
+Let $(X_G,X_L)$ be a pair of random variables with values in $\{0,1,2,\dots\}$ and $0<\mu_G=\EE X_G<\infty$. They may depend on
+each other. A large population is divided into households. A person who gets infected makes $X_G$ \emph{global} contacts, each
+with a person chosen uniformly from the whole population, and $X_L$ \emph{local} contacts, each with a person chosen uniformly
+from the other members of the own household. All choices are independent, and every person has an own independent copy of
+$(X_G,X_L)$. A contacted person becomes infected if this has not happened before; otherwise the contact has no effect. Local
+contacts of a person who lives alone have no effect. This is the model of Ball, Britton and Neal \cite{BBN}. It contains the
+households models with constant contact rates of \cite{BMS}, in which $X_G$ and $X_L$ are mixed Poisson variables.
+
+Consider one household of size $k$ in which one person is infected, and leave out infections from outside. Let $R_k$ be the
+number of persons in this household who are infected in the end, the first one included, and let $C_k$ be the number of
+global contacts that they make. Now draw the local contacts of all $k$ persons, infected or not. The \emph{susceptibility set}
+of a person consists of this person and of all members of the household from whom a chain of local contacts leads to this
+person. Let $S_k$ be its size. The probability that a chain leads from one given member to another one is the same for all
+pairs, so
+\begin{equation}\label{eq:means}
+  \EE R_k=\EE S_k=:s_k,\qquad \EE C_k=\mu_Gs_k .
+\end{equation}
+The second equation holds because the event that a given person gets infected does not depend on the person's own contacts.
+
+For example, let $X_L=1$ and $k=3$. The first person infects one of the two others. This person contacts the first one with
+probability $\frac12$, and then $R_3=2$. Otherwise $R_3=3$. The susceptibility set of a person has size $1$ if the two others
+contact each other, which has probability $\frac14$, and size $3$ otherwise. So $R_3$ and $S_3$ have different distributions
+with the same mean $s_3=\frac52$.
+
+\subsection{Households of different sizes}
+
+Suppose that a fraction $\PP(H=k)$ of all households has size $k$, where $H$ is a random variable with finitely many values. A
+person chosen uniformly from the population lives in a household of size $k$ with probability
+\begin{equation}\label{eq:bias}
+  \PP(\HH=k)=\frac{k\,\PP(H=k)}{\EE H},
+\end{equation}
+which defines a random variable $\HH$. Global contacts choose persons and not households. At the beginning almost every global
+contact meets a new household, whose size is distributed as $\HH$, so the infected households form a branching process. The
+mean number of global contacts made in one of them is
+\begin{equation}\label{eq:R}
+  R_*=\mu_G\sum_k\PP(\HH=k)\,s_k .
+\end{equation}
+A single infected person, chosen uniformly, causes a major outbreak with probability $\pi=1-\rho$, where $\rho$ is the smallest
+solution in $[0,1]$ of
+\begin{equation}\label{eq:pi}
+  \rho=\sum_k\PP(\HH=k)\,\EE\rho^{C_k}.
+\end{equation}
+In a major outbreak a person escapes the infection if nobody in the susceptibility set is met by a global contact, and the
+fraction $z$ of the population that is infected in the end is the largest solution in $[0,1]$ of
+\begin{equation}\label{eq:z}
+  1-z=\sum_k\PP(\HH=k)\,\EE e^{-\mu_GzS_k}.
+\end{equation}
+For equal households these are the equations (2.5) and (2.3) of \cite{BBN}. For the average over the size of the household of a random
+person see \cite[Section~2.2]{BS}. We take \eqref{eq:pi} and \eqref{eq:z} as the definitions of $\pi$ and $z$. The left side of
+\eqref{eq:z} minus the right side is a strictly concave function of $z$ that is $0$ at $z=0$, has the derivative $R_*-1$ there,
+and is negative at $z=1$. So $z=0$ if $R_*\le1$, and if $R_*>1$, then $z$ is the only solution in $(0,1)$. Also $\pi>0$ if $R_*>1$,
+and $\pi=0$ if $R_*\le1$, except if every infected household makes exactly one global contact.
+
+\subsection{The conjecture}
+
+For households of equal size $h$, Ball, Britton and Neal proved that $\pi$ increases with $h$ for every pair $(X_G,X_L)$
+\cite[Theorem 2.2]{BBN}, and that $z$ increases with $h$ if the generating function $f(s)=\EE s^{X_L}$ is \emph{log-convex}, which
+means that $\log f$ is convex on $[0,1]$ \cite[Theorem 2.3]{BBN}. All mixed Poisson variables have this property. For $X_L=1$ it
+fails, and then households of size $2$ give a larger $z$ than households of size $3$ if $\mu_G=2$ \cite[Section 2.5.1]{BBN}. In
+their discussion they conjectured a result for unequal households. A random variable $H_1$ is \emph{stochastically smaller} than
+$H_2$ if $\PP(H_1>t)\le\PP(H_2>t)$ for all $t$. In our notation the conjecture is as follows.
+
+\begin{conjecture}[Ball, Britton and Neal {\cite[Section 6]{BBN}}]\label{conj}
+Let two populations have the same pair $(X_G,X_L)$ and the household size distributions $H_1$ and $H_2$, and let $H_1$ be
+stochastically smaller than $H_2$. Then $\pi_1<\pi_2$, and if the generating function of $X_L$ is log-convex, then $z_1<z_2$.
+\end{conjecture}
+
+Here $\pi_i$ and $z_i$ belong to population $i$. The inequalities are meant for the case that major outbreaks are possible, since
+otherwise $\pi_1=\pi_2=0$ and $z_1=z_2=0$.
+
+The source speaks of household size distributions and does not say how the sizes are counted. So the conjecture can be read in
+two ways.
+\begin{enumerate}
+\item[(H)] The distribution gives the fractions of all households that have each size. This is the usual meaning of the words. Two of
+the authors use them in this way in \cite[Sections 2.1 and 5.3]{BBS}, see also \cite[Sections 2.1 and 5.3]{BS}. Then the conjecture is
+about $H_1$ and $H_2$ as in \eqref{eq:bias}.
+\item[(P)] The distribution gives the fractions of all persons who live in households of each size, often called the size-biased
+distribution. Then the conjecture is about $\HH_1$ and $\HH_2$.
+\end{enumerate}
+We show that the conjecture is false in the sense of (H) and true in the sense of (P).
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:main}
+Let $X_G$ and $X_L$ be independent Poisson variables with means $\mu$ and $\log64$. In population $1$ let half of the households
+have size $1$ and half of them size $4$, and in population $2$ let half of them have size $2$ and half of them size $4$. Then $H_1$
+is stochastically smaller than $H_2$, and $\pi_1=z_1$ and $\pi_2=z_2$. There is a number $\mu_*=0.41135\dots$ such that
+\begin{enumerate}
+\item[(a)] $z_1>0=z_2$ for $\frac{2560}{8491}<\mu\le\frac{1024}{3337}$,
+\item[(b)] $z_1>z_2>0$ for $\frac{1024}{3337}<\mu<\mu_*$,
+\item[(c)] $z_1<z_2$ for $\mu>\mu_*$.
+\end{enumerate}
+\end{theorem}
+
+The generating function of a Poisson variable is log-convex, because its logarithm is linear. So Conjecture~\ref{conj} is false in
+the sense of (H). The bounds in (a) are $0.3014\dots$ and $0.3068\dots$. In this case population $1$ also has the larger number of
+infected persons, and not only the larger fraction, if both populations have the same number of households.
+
+The reason is simple. Population $2$ arises from population $1$ if one person is added to every household of size $1$. No
+household gets smaller. But the new persons live in small households, and a global contact now meets a household of size $4$ with
+probability $\frac23$ instead of $\frac45$. If the infection always reaches the whole household, then $s_k=k$ and
+$R_*=\mu_G\,\EE\HH=\mu_G\,\EE H^2/\EE H$. That the spread depends on this quotient, and not on the mean of $H$, is well known, see
+\cite{BD} and \cite[(5)]{D}. The quotient is $\frac{17}5$ for population $1$ and $\frac{10}3$ for population $2$. If, however, the
+persons who live alone in population $1$ move together in pairs, then nobody is added, the sizes counted by persons increase, and
+the epidemic gets larger by Theorem~\ref{thm:true} below.
+
+\begin{theorem}\label{thm:extreme}
+For every $\varepsilon>0$ there are independent Poisson variables $X_G$, $X_L$ and two populations such that $H_1$ is stochastically
+smaller than $H_2$, and $\pi_1>1-\varepsilon$, $z_1>1-\varepsilon$, but $\pi_2=z_2=0$.
+\end{theorem}
+
+Figure~\ref{fig} shows the example of Theorem~\ref{thm:main} and a second one, in which the effect is large although the numbers of
+contacts are moderate: for $\mu_G=0.047$ we have $z_1=0.616$ and $z_2=0$.
+
+\begin{theorem}\label{thm:true}
+Let $\PP(X_L\ge1)>0$, and let $\HH_1$ be stochastically smaller than $\HH_2$, with different distributions. Then $R_*$ is smaller for
+population $1$ than for population $2$, and $\pi_1\le\pi_2$. If the generating function of $X_L$ is log-convex, then also $z_1\le z_2$.
+
+If moreover $R_*>1$ for population $2$, then $\pi_1<\pi_2$, except if $X_G\ge1$ almost surely, when $\pi_1=\pi_2=1$, and in the
+log-convex case $z_1<z_2$.
+\end{theorem}
+
+So Conjecture~\ref{conj} is true in the sense of (P). (If $X_L=0$ almost surely, households do not matter, and $\pi_1=\pi_2$ and
+$z_1=z_2$.) The proof needs only the two lemmas by which Ball, Britton and Neal compared
+equal households of sizes $k$ and $k+1$. The next statement is about sizes counted by households. Its condition is known as the
+likelihood ratio order \cite{SS}.
+
+\begin{corollary}\label{cor}
+The conclusions of Theorem~\ref{thm:true} also hold if $H_1$ and $H_2$ have different distributions and
+$\PP(H_1=j)\,\PP(H_2=k)\ge\PP(H_1=k)\,\PP(H_2=j)$ for all $j<k$, that is, if $\PP(H_2=k)/\PP(H_1=k)$ does not decrease with $k$.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:bias} the same inequalities hold for $\HH_1$ and $\HH_2$. We sum them over all $j\le t<k$ and get
+$\PP(\HH_1\le t)\PP(\HH_2>t)\ge\PP(\HH_1>t)\PP(\HH_2\le t)$, which means $\PP(\HH_2>t)\ge\PP(\HH_1>t)$. The distributions of $\HH_1$ and
+$\HH_2$ are different by \eqref{eq:bias}. So Theorem~\ref{thm:true} can be applied.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{scope}[x=25cm,y=6cm,shift={(-0.28,0)}]
+\draw[->] (0.28,0) -- (0.512,0) node[right] {$\mu_G$};
+\draw[->] (0.28,0) -- (0.28,0.7) node[above] {$z$};
+\foreach \x in {0.30,0.35,0.40,0.45,0.50} \draw (\x,0) -- +(0pt,-2pt) node[below] {\footnotesize $\x$};
+\foreach \y in {0.2,0.4,0.6} \draw (0.28,\y) -- +(-2pt,0pt) node[left] {\footnotesize $\y$};
+\draw[thick] plot coordinates {(0.2800,0.0000) (0.3015,0.0000) (0.3029,0.0082) (0.3058,0.0245) (0.3097,0.0461)
+(0.3145,0.0717) (0.3200,0.1001) (0.3263,0.1306) (0.3333,0.1627) (0.3408,0.1956) (0.3490,0.2290) (0.3577,0.2625)
+(0.3670,0.2957) (0.3768,0.3284) (0.3870,0.3605) (0.3978,0.3916) (0.4091,0.4218) (0.4208,0.4509) (0.4329,0.4789)
+(0.4455,0.5056) (0.4585,0.5312) (0.4719,0.5556) (0.4858,0.5787) (0.5000,0.6007)};
+\draw[thick,dashed] plot coordinates {(0.3015,0.0000) (0.3069,0.0000) (0.3082,0.0082) (0.3110,0.0245) (0.3148,0.0461)
+(0.3195,0.0717) (0.3249,0.1002) (0.3310,0.1310) (0.3378,0.1633) (0.3451,0.1966) (0.3531,0.2305) (0.3616,0.2645)
+(0.3706,0.2984) (0.3801,0.3319) (0.3901,0.3648) (0.4006,0.3970) (0.4115,0.4282) (0.4229,0.4583) (0.4347,0.4874)
+(0.4470,0.5153) (0.4596,0.5421) (0.4727,0.5676) (0.4861,0.5920) (0.5000,0.6152)};
+\fill (0.41135,0.42772) circle (1.6pt);
+\end{scope}
+\begin{scope}[shift={(7.9cm,0cm)}]
+\begin{scope}[x=22cm,y=4.2cm]
+\draw[->] (0,0) -- (0.262,0) node[right] {$\mu_G$};
+\draw[->] (0,0) -- (0,1) node[above] {$z$};
+\foreach \x in {0.05,0.10,0.15,0.20,0.25} \draw (\x,0) -- +(0pt,-2pt) node[below] {\footnotesize $\x$};
+\foreach \y in {0.2,0.4,0.6,0.8} \draw (0,\y) -- +(-2pt,0pt) node[left] {\footnotesize $\y$};
+\draw[thick] plot coordinates {(0.0000,0.0000) (0.0227,0.0000) (0.0239,0.0765) (0.0265,0.2030) (0.0299,0.3304)
+(0.0341,0.4400) (0.0390,0.5270) (0.0445,0.5932) (0.0506,0.6422) (0.0572,0.6779) (0.0643,0.7037) (0.0720,0.7223)
+(0.0801,0.7357) (0.0887,0.7454) (0.0977,0.7526) (0.1071,0.7580) (0.1170,0.7623) (0.1272,0.7657) (0.1379,0.7687)
+(0.1489,0.7713) (0.1603,0.7738) (0.1721,0.7761) (0.1842,0.7784) (0.1967,0.7808) (0.2095,0.7831) (0.2227,0.7855)
+(0.2362,0.7879) (0.2500,0.7903)};
+\draw[thick,dashed] plot coordinates {(0.0227,0.0000) (0.0473,0.0000) (0.0484,0.0230) (0.0506,0.0662) (0.0537,0.1187)
+(0.0574,0.1748) (0.0618,0.2310) (0.0667,0.2854) (0.0721,0.3371) (0.0780,0.3859) (0.0844,0.4318) (0.0912,0.4751)
+(0.0985,0.5162) (0.1061,0.5552) (0.1142,0.5925) (0.1226,0.6281) (0.1314,0.6619) (0.1405,0.6939) (0.1500,0.7239)
+(0.1598,0.7518) (0.1700,0.7776) (0.1805,0.8012) (0.1913,0.8227) (0.2025,0.8420) (0.2139,0.8594) (0.2256,0.8750)
+(0.2377,0.8889) (0.2500,0.9012)};
+\fill (0.16914,0.77554) circle (1.6pt);
+\end{scope}
+\end{scope}
+\end{tikzpicture}
+\caption{The final size $z$ against the mean number $\mu_G$ of global contacts, for population $1$ (solid) and population $2$ (dashed),
+which has the stochastically larger households. Left: the example of Theorem~\ref{thm:main}. Right: $5$ percent of the households have
+size $60$, the others have size $1$ in population $1$ and size $10$ in population $2$, and $X_L$ is Poisson with mean $4$. In both
+examples $X_G$ is Poisson and independent of $X_L$, so that $\pi=z$. The dots mark $\mu_G=0.411$ and $\mu_G=0.169$, where both
+populations have the same final size.}
+\label{fig}
+\end{figure}
+
+\section{Sizes counted by households}\label{sec:example}
+
+Let $X_G$ and $X_L$ be independent Poisson variables with means $\mu$ and $L$. In a household of size $k\ge2$ the numbers of contacts
+of a person with the $k-1$ others are independent Poisson variables with mean $L/(k-1)$. So a person contacts a given other member
+with probability $1-e^{-L/(k-1)}$, independently for all ordered pairs of members. If we reverse all contacts, the distribution of
+the whole picture does not change. Hence $R_k$ and $S_k$ have the same distribution. Given $R_k$, the number $C_k$ is a Poisson
+variable with mean $\mu R_k$, so $\EE\rho^{C_k}=\EE e^{-\mu(1-\rho)R_k}=\EE e^{-\mu(1-\rho)S_k}$, and \eqref{eq:pi} for $\rho$ is the same as
+\eqref{eq:z} for $z=1-\rho$. This proves
+\begin{equation}\label{eq:same}
+  \pi=z\qquad\text{for independent Poisson variables $X_G$, $X_L$.}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $L=\log64$ the probability that a person contacts a given other member is $\frac{63}{64}$ in a household of size $2$ and
+$1-64^{-1/3}=\frac34$ in a household of size $4$. So $S_2$ is $1$ with probability $\frac1{64}$ and $2$ otherwise. For size $4$ we
+compute the distribution of $R_4$, which is the same as that of $S_4$. We have $\PP(R_4=1)=(\frac14)^3$, since the first person contacts
+nobody. We have $\PP(R_4=2)=3\cdot\frac34(\frac14)^2\cdot(\frac14)^2$, since the first person contacts exactly one other person, and this one
+contacts neither of the two that are left. For $R_4=3$ there are three choices of the person who is not infected. The three others do
+not contact this person, which has probability $(\frac14)^3$, and the first person reaches both others, directly or one of them through the
+other, which has probability $(\frac34)^2+2\cdot\frac34\cdot\frac14\cdot\frac34=\frac{27}{32}$. So the probabilities of $1,2,3$ and $4$ are
+$\frac1{2048}$ times $32$, $18$, $81$ and $1917$. For $F_k(u)=\EE u^{S_k}$ this gives $F_1(u)=u$ and
+\[
+  F_2(u)=\frac{u+63u^2}{64},\qquad F_4(u)=\frac{32u+18u^2+81u^3+1917u^4}{2048},\qquad s_2=\frac{127}{64},\qquad s_4=\frac{7979}{2048}.
+\]
+By \eqref{eq:bias}, $\HH_1$ is $1$ and $4$ with probabilities $\frac15$ and $\frac45$, and $\HH_2$ is $2$ and $4$ with probabilities $\frac13$
+and $\frac23$. So by \eqref{eq:R}
+\[
+  R_*^{(1)}=\Bigl(\frac15+\frac45\,s_4\Bigr)\mu=\frac{8491}{2560}\,\mu,\qquad
+  R_*^{(2)}=\Bigl(\frac13\,s_2+\frac23\,s_4\Bigr)\mu=\frac{3337}{1024}\,\mu
+\]
+for the two populations, and \eqref{eq:z} is $1-z=g_i(e^{-\mu z})$ with $g_1=\frac15F_1+\frac45F_4$ and $g_2=\frac13F_2+\frac23F_4$. By
+comparing coefficients we find
+\begin{equation}\label{eq:diff}
+  g_2(u)-g_1(u)=\frac9{5120}\,u\,(1-u)\,(71u^2+74u-112).
+\end{equation}
+The last factor increases for $u\ge0$ and is $0$ at $u_*=\frac1{71}(\sqrt{9321}-37)=0.83866\dots$.
+
+Let $G_i(z)=1-z-g_i(e^{-\mu z})$. As we saw after \eqref{eq:z}, we have $z_i=0$ if $R_*^{(i)}\le1$, and otherwise $G_i$ is positive on
+$(0,z_i)$ and negative on $(z_i,1]$. This proves (a), since $\frac{8491}{2560}>\frac{3337}{1024}$. Now let $\mu>\frac{1024}{3337}$. Then
+$z_2>0$. Put $u=e^{-\mu z_2}$. By \eqref{eq:diff}, $G_1(z_2)=G_1(z_2)-G_2(z_2)=g_2(u)-g_1(u)$ has the sign of $u-u_*$. So $z_1>z_2$ if
+$u>u_*$, and $z_1=z_2$ if $u=u_*$, and $z_1<z_2$ if $u<u_*$. For fixed $z>0$ the value $G_2(z)$ increases strictly with $\mu$. Therefore
+$z_2$ increases with $\mu$, and $u=e^{-\mu z_2}$ decreases strictly. Both are continuous functions of $\mu$. If $\mu$ decreases to
+$\frac{1024}{3337}$, then $z_2$ tends to $0$ and $u$ to $1$, and if $\mu$ tends to infinity, then $u$ tends to $0$. So there is exactly one
+$\mu_*$ for which $u=u_*$, and (b) and (c) follow. The statement $\pi_i=z_i$ is \eqref{eq:same}.
+
+We compute $\mu_*$. From $g_1(u_*)=g_2(u_*)$ we get $2F_4(u_*)=5F_2(u_*)-3u_*$ and $g_2(u_*)=2F_2(u_*)-u_*$. So for $\mu=\mu_*$
+\[
+  z_1=z_2=1-2F_2(u_*)+u_*=\frac{(1-u_*)(32+63u_*)}{32}=0.42771\dots,\qquad \mu_*=\frac{\log(1/u_*)}{z_2}=0.41135\dots. \qedhere
+\]
+\end{proof}
+
+The same effect occurs in general. If $L$ tends to infinity, then the probability that all members of a household of size $k$ contact each
+other tends to $1$, and so $s_k$ tends to $k$. Now suppose that
+\begin{equation}\label{eq:criterion}
+  \EE\HH_1=\frac{\EE H_1^2}{\EE H_1}>\frac{\EE H_2^2}{\EE H_2}=\EE\HH_2,
+\end{equation}
+where the equalities follow from \eqref{eq:bias}. If $L$ is large enough, then $R_*/\mu$ is larger for population $1$ than for population $2$ by
+\eqref{eq:R}, and for some $\mu$ we have $R_*>1$ for population $1$ and $R_*<1$ for population $2$. Then $\pi_1=z_1>0=z_2=\pi_2$. For
+example, let $H_1$ be $a$ or $h$ and $H_2$ be $b$ or $h$, each with probability $\frac12$, where $a<b<h$. Then $H_1$ is stochastically
+smaller than $H_2$, but \eqref{eq:criterion} holds if and only if $h^2>(a+b)h+ab$. For $a=1$ and $b=2$ this means $h\ge4$. Persons who live
+alone are not essential for the effect, since the sizes $2$, $7$ against $3$, $7$ are another example. Moreover, the argument only uses that
+the infection reaches the whole household with probability close to $1$. So the same happens in models in which the number of local
+contacts grows with the size of the household.
+
+\section{The failure can be as strong as possible}\label{sec:extreme}
+
+\begin{proof}[Proof of Theorem~\ref{thm:extreme}]
+Let $N\ge9$ be an integer and $h=N^3$. Let $H_1$ be $1$ and $H_2$ be $N^2$ with probability $1-N^{-2}$, and let both be $h$ with
+probability $N^{-2}$. Then $H_1$ is stochastically smaller than $H_2$. Let $X_G$ and $X_L$ be independent Poisson variables with means
+$\mu=1/(2N^2)$ and $L=h\log(Nh^2)$. By \eqref{eq:same} it is enough to show $z_2=0$ and $z_1>1-3/N$.
+
+For population $2$ we have, since $s_k\le k$,
+\[
+  R_*\le\mu\,\EE\HH_2=\mu\,\frac{\EE H_2^2}{\EE H_2}=\frac1{2N^2}\cdot\frac{(1-N^{-2})N^4+N^4}{(1-N^{-2})N^2+N}=\frac{2N^2-1}{2N^2+2N-2}<1 ,
+\]
+and so $z_2=0$. In population $1$ a random person lives alone with probability
+\[
+  \PP(\HH_1=1)=\frac{1-N^{-2}}{1-N^{-2}+N}<\frac1N .
+\]
+In a household of size $h$ a person fails to contact a given other member with probability $e^{-L/(h-1)}<e^{-L/h}=1/(Nh^2)$. There are
+$h(h-1)$ ordered pairs, so with probability more than $1-1/N$ all members contact each other, and then $S_h=h$. Moreover $\mu h=N/2$.
+Hence the right side of \eqref{eq:z} is less than
+\[
+  \PP(\HH_1=1)+\PP(S_h<h)+e^{-\mu zh}<\frac2N+e^{-Nz/2}.
+\]
+For $z=1-3/N\ge\frac23$ this is at most $2/N+e^{-N/3}<3/N=1-z$, because $e^{N/3}>N$ for $N\ge9$. So the left side of \eqref{eq:z} is larger
+than the right side at $z=1-3/N$, and therefore $z_1>1-3/N$.
+\end{proof}
+
+\section{Sizes counted by persons}\label{sec:persons}
+
+Lemmas~\ref{lem:C} and~\ref{lem:S} are due to Ball, Britton and Neal. We give the proofs in full, because we need to know when the
+inequalities are strict. Both use the same Markov chain. If $y$ members of a household of size $k$ are known, and a known member
+contacts a random other member, then this member is new with probability $\frac{k-y}{k-1}$.
+
+\begin{lemma}\label{lem:chain}
+For $k\ge2$ consider the Markov chain on $\{1,\dots,k\}$ that moves from $y$ to $y+1$ with probability $\frac{k-y}{k-1}$ and stays at
+$y$ otherwise. Let the chain for $k$ start at $y$ and the chain for $k+1$ at $y'\ge y$. Then both can be defined together in such a way
+that the second one is never smaller than the first one.
+\end{lemma}
+
+\begin{proof}
+For every step we use one uniform random number from $[0,1]$ for both chains, and a chain moves if this number is at most its
+probability to move. If both chains are at the same place $y$, then the second one moves whenever the first one does, because
+$\frac{k+1-y}k=1-\frac{y-1}k\ge1-\frac{y-1}{k-1}=\frac{k-y}{k-1}$. If the second one is ahead, one step cannot change the order.
+\end{proof}
+
+\begin{lemma}[{\cite[Lemma 5.1]{BBN}}]\label{lem:C}
+Let $\PP(X_L\ge1)>0$ and $k\ge1$. Then $C_k$ is stochastically smaller than $C_{k+1}$. Moreover $\EE x^{C_{k+1}}<\EE x^{C_k}$ for $0<x<1$,
+and $s_k<s_{k+1}$.
+\end{lemma}
+
+\begin{proof}
+Let $(X_G^{(i)},X_L^{(i)})$ for $i=1,2,\dots$ be independent copies of $(X_G,X_L)$. In both households we handle the infected persons one
+after the other, in the order of their infection, and give the $i$th pair to the $i$th infected person. Let $k\ge2$. The number of
+infected persons moves like the chain of Lemma~\ref{lem:chain} that starts at $1$, with one step for every local contact, and it stops
+when all infected persons have been handled. We couple the chains for $k$ and $k+1$ as in the lemma. In both households the $i$th
+person makes the contacts with the numbers from $X_L^{(1)}+\dots+X_L^{(i-1)}+1$ to $X_L^{(1)}+\dots+X_L^{(i)}$. So as long as the epidemic in
+the smaller household has not ended, there are at least as many infected persons in the larger one, and the epidemic there has not
+ended either. Hence $R_k\le R_{k+1}$, and $C_k=\sum_{i\le R_k}X_G^{(i)}\le C_{k+1}$. For $k=1$ this is clear, since $R_1=1$.
+
+We show that $C_k<C_{k+1}$ with positive probability. For $k=1$ this happens if $X_L^{(1)}\ge1$ and $X_G^{(2)}\ge1$. For $k\ge2$ let
+$X_L^{(1)}\ge1$ and $X_L^{(2)}\ge1$. The first contact infects a second person in both households. With positive probability the second
+contact infects a new person in the larger household but not in the smaller one, because $\frac{k-1}k>\frac{k-2}{k-1}$, and all further
+contacts of the first two persons infect nobody in the smaller one. Then $R_k=2$ and $R_{k+1}\ge3$. This event does not depend on
+$X_G^{(3)}$. If it occurs and $X_G^{(3)}\ge1$, then $C_k<C_{k+1}$. This proves the inequality for $\EE x^{C_k}$. For $X_G=1$ we have
+$C_k=R_k$, and we get $s_k=\EE R_k<\EE R_{k+1}=s_{k+1}$.
+\end{proof}
+
+\begin{lemma}[see the proof of {\cite[Lemma 5.3]{BBN}}]\label{lem:S}
+Let $\PP(X_L\ge1)>0$, let the generating function $f$ of $X_L$ be log-convex, and let $k\ge1$. Then $S_k$ is stochastically smaller than
+$S_{k+1}$, and $\EE e^{-tS_{k+1}}<\EE e^{-tS_k}$ for all $t>0$.
+\end{lemma}
+
+\begin{proof}
+We have $S_1=1\le S_2$. Let $k\ge2$. Note that $f(0)>0$, since otherwise $\log f$ would not be convex on $[0,1]$. We find the
+susceptibility set of a person in a household of size $k$ step by step. At the beginning only this person is found. In every step we take
+a found person $b$ who has not been taken before, and find all persons who contact $b$ and have not been found before. The search ends when
+all found persons have been taken. Then the susceptibility set is found, and $S_k$ is the number of steps.
+
+The local contacts of a person avoid $j$ given other members with probability $f\bigl(1-\frac j{k-1}\bigr)$. All that we know after $j$ steps
+about the contacts of a person who has not been found is that they avoid the $j$ persons taken so far. So in step $j+1\le k-1$ every such
+person is found with probability $1-q_j$, independently of the others, where $q_j=f\bigl(1-\frac{j+1}{k-1}\bigr)/f\bigl(1-\frac j{k-1}\bigr)$. Let
+$g(x)=-\log f(1-x)$. This is a concave function on $[0,1]$, and
+\[
+  \lambda_j=-(k-1)\log q_j=(k-1)\Bigl(g\Bigl(\frac{j+1}{k-1}\Bigr)-g\Bigl(\frac j{k-1}\Bigr)\Bigr)
+\]
+is the slope of its chord over the interval from $\frac j{k-1}$ to $\frac{j+1}{k-1}$. If $k$ is replaced by $k+1$, neither end of this
+interval moves to the right. So $\lambda_j$ does not decrease.
+
+Step $j+1$ can be carried out as follows. We throw a random number of balls, Poisson distributed with mean $\lambda_j$, independently into
+$k-1$ boxes with equal probabilities. There is one box for every member except $b$. The numbers of balls in the boxes are independent
+Poisson variables with mean $-\log q_j$, so a box stays empty with probability $q_j$. A person who was not found before is found now if the
+box of this person is not empty. If $y$ persons are found already, including those found through earlier balls of this step, then the
+next ball finds a new person with probability $\frac{k-y}{k-1}$. This is the chain of Lemma~\ref{lem:chain}, with one step for every ball.
+For the household of size $k+1$ we can choose the number of balls in step $j+1$ such that it is at least as large. We couple the chains as
+in the lemma, and the additional balls can only find more persons. So as long as the search in the smaller household has not ended, at
+least as many persons have been found in the larger one, and the search there has not ended either. This gives $S_k\le S_{k+1}$.
+
+By \eqref{eq:means} and Lemma~\ref{lem:C} we have $\EE S_k=s_k<s_{k+1}=\EE S_{k+1}$. So $S_k<S_{k+1}$ with positive probability, and the strict
+inequality follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:true}]
+Let $\varphi$ be a strictly decreasing function on the positive integers. Then
+\begin{equation}\label{eq:parts}
+  \EE\varphi(\HH_1)-\EE\varphi(\HH_2)=\sum_{k\ge1}\bigl(\varphi(k)-\varphi(k+1)\bigr)\bigl(\PP(\HH_2>k)-\PP(\HH_1>k)\bigr)>0,
+\end{equation}
+because no term is negative and the distributions are different. With $\varphi(k)=-s_k$ this is the statement about $R_*$.
+
+Let $\Phi_i(x)$ be the right side of \eqref{eq:pi} for population $i$, with $x$ in place of $\rho$, and let $\rho_i=1-\pi_i$. By
+Lemma~\ref{lem:C} and \eqref{eq:parts}, $\Phi_2(x)<\Phi_1(x)$ for $0<x<1$. If $X_G\ge1$ almost surely, then $\Phi_1(0)=\Phi_2(0)=0$ and
+$\pi_1=\pi_2=1$. Otherwise $\Phi_1(0)>0$, because with positive probability all persons infected in a household have $X_G=0$, and so
+$\rho_1>0$. If $\rho_1<1$, then $\Phi_2(\rho_1)<\Phi_1(\rho_1)=\rho_1$ and $\Phi_2(0)\ge0$, hence $\rho_2<\rho_1$. If $\rho_1=1$, then
+$\rho_2\le\rho_1$, with strict inequality if $R_*>1$ for population $2$.
+
+Let the generating function of $X_L$ be log-convex, and let $G_i(z)$ be the left side of \eqref{eq:z} minus the right side, for
+population $i$. By Lemma~\ref{lem:S} and \eqref{eq:parts}, $G_2(z)>G_1(z)$ for $z>0$. If $z_1>0$, then $G_2(z_1)>G_1(z_1)=0>G_2(1)$, so
+\eqref{eq:z} has a solution between $z_1$ and $1$ for population $2$, and $z_2>z_1$. If $z_1=0$, then $z_2\ge z_1$, with strict
+inequality if $R_*>1$ for population $2$.
+\end{proof}
+
+What remains open is the exact condition. Which relation between two household size distributions is equivalent to $\pi_1\le\pi_2$ and
+$z_1\le z_2$ for all pairs $(X_G,X_L)$ for which the generating function of $X_L$ is log-convex? By Theorem~\ref{thm:true} it is sufficient
+that $\HH_1$ is stochastically smaller than $\HH_2$, and by the end of Section~\ref{sec:example} it is necessary that
+$\EE\HH_1\le\EE\HH_2$.
+
+\section{Programs}
+
+Two programs accompany this paper as ancillary files. They are written in Python, need no other packages, and run for less than a
+minute each. No proof depends on them. The program \file{verify.py} goes through all possible contacts in households of up to $4$
+persons, for $11$ distributions of $X_L$, and finds the distributions of $R_k$ and $S_k$ with exact fractions. It checks the numbers and the
+identity \eqref{eq:diff} in the proof of Theorem~\ref{thm:main}, compares $z_1$ and $z_2$ for many values of $\mu$, and tests the lemmas for
+households of up to $8$ persons and the other results for many examples. The program \file{second\_check.py} shares no code with the
+first one. It gets the distributions of $R_k$ and $S_k$ from systems of linear equations, solves \eqref{eq:z} by iteration, and runs the
+epidemic by its rules in populations of about $240000$ persons, for the second example of Figure~\ref{fig}. Both programs compare their
+results with the numbers in the file \file{values.json}, which belong to Figure~\ref{fig}.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{BBN}
+F. Ball, T. Britton, and P. Neal, Household epidemic models revisited, preprint, version 1, 23 May 2025.
+\href{https://arxiv.org/abs/2505.17890v1}{arXiv:2505.17890v1}.
+
+\bibitem{BBS}
+F. Ball, T. Britton, and D. Sirl, Household epidemic models with varying infection response, \emph{J. Math. Biol.} \textbf{63}
+(2011), 309-337. \href{https://arxiv.org/abs/1005.4570}{arXiv:1005.4570}.
+
+\bibitem{BMS}
+F. Ball, D. Mollison, and G. Scalia-Tomba, Epidemics with two levels of mixing, \emph{Ann. Appl. Probab.} \textbf{7} (1997), 46-89.
+\href{https://doi.org/10.1214/aoap/1034625252}{doi:10.1214/aoap/1034625252}.
+
+\bibitem{BS}
+F. Ball and D. Sirl, Evaluation of vaccination strategies for SIR epidemics on random networks incorporating household structure,
+\emph{J. Math. Biol.} \textbf{76} (2018), 483-530. \href{https://arxiv.org/abs/1611.04818}{arXiv:1611.04818}.
+
+\bibitem{BD}
+N. G. Becker and K. Dietz, The effect of household distribution on transmission and control of highly infectious diseases,
+\emph{Math. Biosci.} \textbf{127} (1995), 207-219. \href{https://doi.org/10.1016/0025-5564(94)00055-5}{doi:10.1016/0025-5564(94)00055-5}.
+
+\bibitem{D}
+P. D\"onges, T. G\"otz, N. Kruchinina, T. Kr\"uger, K. Niedzielewski, V. Priesemann, and M. Sch\"afer, SIR model for households,
+\emph{SIAM J. Appl. Math.} \textbf{84} (2024), 1460-1481. \href{https://arxiv.org/abs/2301.04355}{arXiv:2301.04355}.
+
+\bibitem{SS}
+M. Shaked and J. G. Shanthikumar, \emph{Stochastic Orders}, Springer, New York, 2007.
+\href{https://doi.org/10.1007/978-0-387-34675-5}{doi:10.1007/978-0-387-34675-5}.
+
+\end{thebibliography}
+
+\end{document}
