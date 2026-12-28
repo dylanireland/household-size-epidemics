@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.10472](https://hexagonmath.org/2612.10472).
 
 Infections spread well inside households. So one expects a larger epidemic where the households are larger. F. Ball, T. Britton
 and P. Neal proved this in 2025 for a general model in which all households have the same size, and conjectured it for households
