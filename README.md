@@ -69,8 +69,8 @@ tests the lemmas of the paper for households of up to 8 persons.
     python3 second_check.py
 
 This takes about 10 seconds. It shares no code with the first program, computes the same numbers in another way, and also runs the
-epidemic by its rules, person by person, in two populations of about 240000 persons with the household sizes of the table above. Both
-programs run on GitHub after every change. The proofs do not use them. The file [values.json](values.json) has the numbers of the
+epidemic by its rules, person by person, in two populations of about 240000 persons with the household sizes of the table above.
+The proofs do not use them. The file [values.json](values.json) has the numbers of the
 examples.
 
 ## Earlier work
