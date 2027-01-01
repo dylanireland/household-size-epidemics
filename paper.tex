@@ -56,8 +56,9 @@ each other. A large population is divided into households. A person who gets inf
 with a person chosen uniformly from the whole population, and $X_L$ \emph{local} contacts, each with a person chosen uniformly
 from the other members of the own household. All choices are independent, and every person has an own independent copy of
 $(X_G,X_L)$. A contacted person becomes infected if this has not happened before; otherwise the contact has no effect. Local
-contacts of a person who lives alone have no effect. This is the model of Ball, Britton and Neal \cite{BBN}. It contains the
-households models with constant contact rates of \cite{BMS}, in which $X_G$ and $X_L$ are mixed Poisson variables.
+contacts of a person who lives alone have no effect. This is the model of Ball, Britton and Neal \cite{BBN}. For households of equal size it
+contains the households models with constant contact rates of \cite{BMS}, in which $X_G$ and $X_L$ are mixed Poisson variables. For unequal
+sizes this is so only if the total rate of local contacts of a person, and not the rate per pair, is the same in all households.
 
 Consider one household of size $k$ in which one person is infected, and leave out infections from outside. Let $R_k$ be the
 number of persons in this household who are infected in the end, the first one included, and let $C_k$ be the number of
